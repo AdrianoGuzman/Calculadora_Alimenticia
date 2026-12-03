@@ -4,6 +4,7 @@ import Alimentos from "./pages/Alimentos.jsx";
 import Comidas from "./pages/Comidas.jsx";
 import Progreso from "./pages/Progreso.jsx";
 import Metas from "./pages/Metas.jsx";
+import Sugerencias from "./pages/Sugerencias.jsx";
 
 const TABS = [
   { id: "registro", label: "Registro diario" },
@@ -11,6 +12,7 @@ const TABS = [
   { id: "comidas", label: "Comidas" },
   { id: "progreso", label: "Progreso" },
   { id: "metas", label: "Metas" },
+  { id: "sugerencias", label: "Sugerencias" },
 ];
 
 export default function App() {
@@ -39,6 +41,7 @@ export default function App() {
         {tab === "comidas" && <Comidas />}
         {tab === "progreso" && <Progreso />}
         {tab === "metas" && <Metas />}
+        {tab === "sugerencias" && <Sugerencias />}
       </main>
     </div>
   );

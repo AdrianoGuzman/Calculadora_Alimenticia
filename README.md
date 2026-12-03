@@ -29,11 +29,12 @@ macros-app/
 │  ├─ db.js           Crea la base de datos SQLite (server/data/nutricion.db) y sus tablas
 │  ├─ nutrientes.js    Lista de todos los nutrientes y metas por defecto
 │  ├─ compuestos.js    Cálculo de los nutrientes de las comidas a partir de sus ingredientes
+│  ├─ optimizador.js   Algoritmo de sugerencias (sin librerías externas; ajustes al inicio del archivo)
 │  ├─ insertar_alimentos_chile.js + seed_alimentos_chile.js   Carga opcional de 40 alimentos chilenos
-│  └─ routes/          alimentos.js, compuestos.js, registros.js, metas.js
+│  └─ routes/          alimentos.js, compuestos.js, registros.js, metas.js, sugerencias.js
 ├─ client/          Frontend (React + Vite, http://localhost:5173)
 │  └─ src/
-│     ├─ pages/        RegistroDiario, Alimentos, Comidas, Progreso, Metas
+│     ├─ pages/        RegistroDiario, Alimentos, Comidas, Progreso, Metas, Sugerencias
 │     ├─ components/    FormularioNutrientes, BarraProgreso
 │     └─ nutrientes.js  Espejo de server/nutrientes.js para el frontend
 └─ package.json      Scripts de conveniencia para correr todo junto
@@ -101,6 +102,18 @@ puerto 4000, así que no necesitas configurar nada más.
    valores por defecto en cualquier momento. Los macronutrientes se ajustan entre sí: azúcar y
    fibra suman a los carbohidratos, los tipos de grasa suman a las grasas totales, y proteína,
    carbohidratos y grasas recalculan las calorías.
+6. **Sugerencias**: calcula qué comer para acercarte a tus metas. Tiene dos modos: *completar el
+   día* (toma en cuenta lo que ya registraste en esa fecha) y *armar un día desde cero*. Prefiere
+   tus comidas, que sugiere en porciones de ½ receta, y completa con alimentos individuales en
+   gramos (múltiplos de 5). Puedes elegir qué alimentos y comidas puede usar, cuántos como máximo
+   y cuántos gramos o porciones de cada uno, y agregar el resultado al registro con un botón.
+   No intenta alcanzar biotina, cromo, molibdeno ni cloruro, porque faltan datos de esos
+   nutrientes en la mayoría de los alimentos, ni las grasas trans, porque no son una meta sino
+   algo que conviene evitar.
+
+Las **grasas trans** no se muestran como barra de progreso: en el Registro diario, en Progreso y
+en el resultado de Sugerencias aparece un aviso con cuántos gramos llevas en el día y la
+recomendación de evitarlas.
 
 ## Datos y respaldo
 

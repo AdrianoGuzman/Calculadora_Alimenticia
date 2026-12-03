@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { api, hoyISO } from "../api.js";
 import { GRUPOS, nutrientesPorGrupo } from "../nutrientes.js";
 import BarraProgreso from "../components/BarraProgreso.jsx";
+import AvisoGrasasTrans from "../components/AvisoGrasasTrans.jsx";
 
 export default function Progreso() {
   const [fecha, setFecha] = useState(hoyISO());
@@ -40,7 +41,8 @@ export default function Progreso() {
         <div className="bloque-progreso" key={grupo.id}>
           <h3>{grupo.titulo}</h3>
           {nutrientesPorGrupo(grupo.id)
-            .filter((n) => n.hasGoal)
+            // Las grasas trans no son una meta: van como aviso aparte.
+            .filter((n) => n.hasGoal && n.key !== "grasa_trans")
             .map((n) => (
               <BarraProgreso
                 key={n.key}
@@ -50,6 +52,7 @@ export default function Progreso() {
                 meta={metas[n.key]}
               />
             ))}
+          {grupo.id === "macro" && <AvisoGrasasTrans gramos={totales.grasa_trans} />}
         </div>
       ))}
 

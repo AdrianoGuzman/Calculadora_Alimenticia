@@ -230,3 +230,67 @@ button.btn-eliminar:hover {
 .tabla input {
   width: 100%;
 }
+
+/* Sugerencias */
+.barra-progreso .unidad {
+  color: #8a938a;
+}
+
+.opciones-sugerencia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.lista-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 4px 16px;
+  margin: 8px 0 12px;
+}
+
+.lista-checks label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.lista-checks input {
+  width: auto;
+}
+
+details.permitidos {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+
+details.permitidos summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tabla tfoot td {
+  font-weight: 700;
+}
+
+/* Avisos (ej. grasas trans) */
+.aviso {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-left: 4px solid #8a938a;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  font-size: 0.9rem;
+  color: #4a554c;
+}
+
+.aviso-atencion {
+  border-left-color: #e0b52e;
+  background: #fdf8e8;
+}

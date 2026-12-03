@@ -65,6 +65,14 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(datos),
     }).then(manejarRespuesta),
+
+  // Sugerencias (optimizador)
+  sugerir: (datos) =>
+    fetch("/api/sugerencias", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos),
+    }).then(manejarRespuesta),
 };
 
 export function hoyISO() {

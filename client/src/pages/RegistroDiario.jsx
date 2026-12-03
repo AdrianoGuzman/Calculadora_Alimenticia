@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api, hoyISO } from "../api.js";
+import AvisoGrasasTrans from "../components/AvisoGrasasTrans.jsx";
 
 export default function RegistroDiario() {
   const [fecha, setFecha] = useState(hoyISO());
@@ -135,6 +136,7 @@ export default function RegistroDiario() {
           </div>
         ))}
       </div>
+      <AvisoGrasasTrans gramos={totales.grasa_trans} />
 
       <h3>Alimentos del día {cargando && "(cargando...)"}</h3>
       <table className="tabla">
