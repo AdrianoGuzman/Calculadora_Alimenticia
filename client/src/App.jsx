@@ -17,7 +17,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>🥗 Nutrición: Macros &amp; Micros</h1>
+        <h1>Nutrición: Macros &amp; Micros</h1>
         <nav className="tabs">
           {TABS.map((t) => (
             <button
