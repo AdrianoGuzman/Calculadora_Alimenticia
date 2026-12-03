@@ -1,0 +1,302 @@
+// Alimentos comunes en Chile, con valores nutricionales de referencia por cada 100 g.
+// Fuente: valores típicos de tablas de composición de alimentos reconocidas
+// (USDA FoodData Central / BEDCA), usados como referencia aproximada, no medición
+// de laboratorio de un producto específico. Donde un micronutriente poco común no
+// tiene dato confiable (biotina, cromo, molibdeno, cloruro en la mayoría de los
+// alimentos), se dejó en 0 en vez de inventar un valor.
+//
+// Unidades iguales a las que usa la app (ver server/nutrientes.js):
+//   vitamina_a, vitamina_b1, vitamina_b2, vitamina_b6, vitamina_b7, vitamina_b9,
+//   vitamina_b12, vitamina_d, vitamina_k, yodo, selenio, cobre, manganeso,
+//   molibdeno, cromo -> mcg
+//   vitamina_b3, vitamina_b5, vitamina_c, vitamina_e, colina, calcio, hierro,
+//   magnesio, fosforo, potasio, sodio, zinc, cloruro -> mg
+//   resto (macros) -> g, calorias -> kcal
+
+const alimentos = [
+  // ---------- CARNES Y LÁCTEOS ----------
+  { nombre: "Pollo pechuga (cruda)", calorias: 165, proteina: 31, carbohidratos: 0, azucar: 0, fibra: 0, almidon: 0,
+    grasa_total: 3.6, grasa_saturada: 1.0, grasa_mono: 1.2, grasa_poli: 0.8, grasa_trans: 0, omega3: 0.02, omega6: 0.7,
+    vitamina_a: 6, vitamina_b1: 70, vitamina_b2: 100, vitamina_b3: 13.7, vitamina_b5: 1.0, vitamina_b6: 600, vitamina_b7: 0,
+    vitamina_b9: 4, vitamina_b12: 0.3, vitamina_c: 0, vitamina_d: 0.1, vitamina_e: 0.3, vitamina_k: 0, colina: 85,
+    calcio: 15, hierro: 1.0, magnesio: 29, fosforo: 220, potasio: 256, sodio: 74, zinc: 1.0, yodo: 0, selenio: 24,
+    cobre: 50, manganeso: 20, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Carne de vacuno posta (cruda)", calorias: 143, proteina: 21, carbohidratos: 0, azucar: 0, fibra: 0, almidon: 0,
+    grasa_total: 6, grasa_saturada: 2.3, grasa_mono: 2.5, grasa_poli: 0.3, grasa_trans: 0.3, omega3: 0.02, omega6: 0.2,
+    vitamina_a: 0, vitamina_b1: 70, vitamina_b2: 150, vitamina_b3: 4.8, vitamina_b5: 0.4, vitamina_b6: 400, vitamina_b7: 0,
+    vitamina_b9: 6, vitamina_b12: 2.0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.2, vitamina_k: 1.2, colina: 70,
+    calcio: 12, hierro: 2.1, magnesio: 21, fosforo: 198, potasio: 318, sodio: 58, zinc: 4.5, yodo: 0, selenio: 14,
+    cobre: 70, manganeso: 10, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Merluza (cruda)", calorias: 86, proteina: 17.7, carbohidratos: 0, azucar: 0, fibra: 0, almidon: 0,
+    grasa_total: 1.3, grasa_saturada: 0.3, grasa_mono: 0.3, grasa_poli: 0.4, grasa_trans: 0, omega3: 0.3, omega6: 0.03,
+    vitamina_a: 10, vitamina_b1: 50, vitamina_b2: 80, vitamina_b3: 2.5, vitamina_b5: 0.2, vitamina_b6: 250, vitamina_b7: 0,
+    vitamina_b9: 7, vitamina_b12: 1.0, vitamina_c: 0, vitamina_d: 1, vitamina_e: 0.3, vitamina_k: 0.1, colina: 65,
+    calcio: 23, hierro: 0.3, magnesio: 28, fosforo: 200, potasio: 350, sodio: 70, zinc: 0.4, yodo: 20, selenio: 25,
+    cobre: 30, manganeso: 10, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Salmón (crudo)", calorias: 208, proteina: 20, carbohidratos: 0, azucar: 0, fibra: 0, almidon: 0,
+    grasa_total: 13, grasa_saturada: 3.1, grasa_mono: 3.8, grasa_poli: 3.9, grasa_trans: 0, omega3: 2.3, omega6: 0.4,
+    vitamina_a: 12, vitamina_b1: 200, vitamina_b2: 155, vitamina_b3: 8.0, vitamina_b5: 1.5, vitamina_b6: 600, vitamina_b7: 0,
+    vitamina_b9: 26, vitamina_b12: 3.2, vitamina_c: 0, vitamina_d: 11, vitamina_e: 3.6, vitamina_k: 0.1, colina: 90,
+    calcio: 9, hierro: 0.3, magnesio: 27, fosforo: 240, potasio: 363, sodio: 59, zinc: 0.4, yodo: 15, selenio: 36,
+    cobre: 30, manganeso: 15, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Huevo entero (crudo)", calorias: 143, proteina: 12.6, carbohidratos: 0.7, azucar: 0.4, fibra: 0, almidon: 0,
+    grasa_total: 9.5, grasa_saturada: 3.1, grasa_mono: 3.7, grasa_poli: 1.4, grasa_trans: 0, omega3: 0.1, omega6: 1.3,
+    vitamina_a: 140, vitamina_b1: 40, vitamina_b2: 457, vitamina_b3: 0.1, vitamina_b5: 1.4, vitamina_b6: 170, vitamina_b7: 20,
+    vitamina_b9: 47, vitamina_b12: 0.9, vitamina_c: 0, vitamina_d: 2, vitamina_e: 1.0, vitamina_k: 0.3, colina: 294,
+    calcio: 56, hierro: 1.75, magnesio: 12, fosforo: 198, potasio: 138, sodio: 142, zinc: 1.3, yodo: 25, selenio: 30,
+    cobre: 70, manganeso: 30, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Leche entera", calorias: 61, proteina: 3.2, carbohidratos: 4.8, azucar: 4.8, fibra: 0, almidon: 0,
+    grasa_total: 3.3, grasa_saturada: 1.9, grasa_mono: 0.8, grasa_poli: 0.2, grasa_trans: 0.1, omega3: 0.01, omega6: 0.1,
+    vitamina_a: 46, vitamina_b1: 40, vitamina_b2: 180, vitamina_b3: 0.1, vitamina_b5: 0.4, vitamina_b6: 50, vitamina_b7: 2,
+    vitamina_b9: 5, vitamina_b12: 0.4, vitamina_c: 0, vitamina_d: 1.3, vitamina_e: 0.1, vitamina_k: 0.3, colina: 15,
+    calcio: 113, hierro: 0.03, magnesio: 10, fosforo: 91, potasio: 143, sodio: 43, zinc: 0.4, yodo: 15, selenio: 2,
+    cobre: 10, manganeso: 3, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Yogur natural", calorias: 61, proteina: 3.5, carbohidratos: 4.7, azucar: 4.7, fibra: 0, almidon: 0,
+    grasa_total: 3.3, grasa_saturada: 2.1, grasa_mono: 0.9, grasa_poli: 0.1, grasa_trans: 0.1, omega3: 0.01, omega6: 0.1,
+    vitamina_a: 27, vitamina_b1: 30, vitamina_b2: 140, vitamina_b3: 0.1, vitamina_b5: 0.4, vitamina_b6: 50, vitamina_b7: 2,
+    vitamina_b9: 7, vitamina_b12: 0.4, vitamina_c: 0.5, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 0.2, colina: 15,
+    calcio: 121, hierro: 0.05, magnesio: 12, fosforo: 95, potasio: 155, sodio: 46, zinc: 0.6, yodo: 14, selenio: 2,
+    cobre: 10, manganeso: 3, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Queso gauda / mantecoso", calorias: 356, proteina: 25, carbohidratos: 2.2, azucar: 2.2, fibra: 0, almidon: 0,
+    grasa_total: 27, grasa_saturada: 17, grasa_mono: 7.7, grasa_poli: 0.7, grasa_trans: 0.9, omega3: 0.1, omega6: 0.6,
+    vitamina_a: 198, vitamina_b1: 30, vitamina_b2: 330, vitamina_b3: 0.1, vitamina_b5: 0.5, vitamina_b6: 80, vitamina_b7: 2,
+    vitamina_b9: 18, vitamina_b12: 1.1, vitamina_c: 0, vitamina_d: 0.5, vitamina_e: 0.2, vitamina_k: 2.1, colina: 15,
+    calcio: 700, hierro: 0.3, magnesio: 28, fosforo: 490, potasio: 120, sodio: 800, zinc: 3.9, yodo: 10, selenio: 15,
+    cobre: 30, manganeso: 10, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Atún en conserva (al agua)", calorias: 116, proteina: 26, carbohidratos: 0, azucar: 0, fibra: 0, almidon: 0,
+    grasa_total: 0.8, grasa_saturada: 0.2, grasa_mono: 0.2, grasa_poli: 0.2, grasa_trans: 0, omega3: 0.3, omega6: 0.05,
+    vitamina_a: 17, vitamina_b1: 20, vitamina_b2: 50, vitamina_b3: 11.3, vitamina_b5: 0.3, vitamina_b6: 300, vitamina_b7: 0,
+    vitamina_b9: 2, vitamina_b12: 2.5, vitamina_c: 0, vitamina_d: 1, vitamina_e: 0.6, vitamina_k: 0, colina: 65,
+    calcio: 11, hierro: 1.3, magnesio: 30, fosforo: 160, potasio: 260, sodio: 320, zinc: 0.6, yodo: 20, selenio: 80,
+    cobre: 40, manganeso: 10, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Carne molida de vacuno (cruda)", calorias: 254, proteina: 17, carbohidratos: 0, azucar: 0, fibra: 0, almidon: 0,
+    grasa_total: 20, grasa_saturada: 7.9, grasa_mono: 8.7, grasa_poli: 0.7, grasa_trans: 1.0, omega3: 0.04, omega6: 0.4,
+    vitamina_a: 0, vitamina_b1: 50, vitamina_b2: 150, vitamina_b3: 4.5, vitamina_b5: 0.4, vitamina_b6: 300, vitamina_b7: 0,
+    vitamina_b9: 7, vitamina_b12: 2.1, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.2, vitamina_k: 1.2, colina: 75,
+    calcio: 18, hierro: 2.0, magnesio: 18, fosforo: 158, potasio: 270, sodio: 66, zinc: 4.0, yodo: 0, selenio: 15,
+    cobre: 60, manganeso: 10, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  // ---------- CEREALES Y TUBÉRCULOS ----------
+  { nombre: "Arroz blanco cocido", calorias: 130, proteina: 2.7, carbohidratos: 28, azucar: 0.1, fibra: 0.4, almidon: 27,
+    grasa_total: 0.3, grasa_saturada: 0.1, grasa_mono: 0.1, grasa_poli: 0.1, grasa_trans: 0, omega3: 0, omega6: 0.1,
+    vitamina_a: 0, vitamina_b1: 20, vitamina_b2: 20, vitamina_b3: 1.3, vitamina_b5: 0.4, vitamina_b6: 90, vitamina_b7: 0,
+    vitamina_b9: 3, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0, vitamina_k: 0, colina: 2,
+    calcio: 10, hierro: 0.2, magnesio: 12, fosforo: 43, potasio: 35, sodio: 1, zinc: 0.5, yodo: 0, selenio: 7,
+    cobre: 60, manganeso: 470, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Fideos / pasta cocida", calorias: 131, proteina: 5, carbohidratos: 25, azucar: 0.6, fibra: 1.8, almidon: 23,
+    grasa_total: 1.1, grasa_saturada: 0.2, grasa_mono: 0.1, grasa_poli: 0.4, grasa_trans: 0, omega3: 0.02, omega6: 0.4,
+    vitamina_a: 0, vitamina_b1: 90, vitamina_b2: 60, vitamina_b3: 1.3, vitamina_b5: 0.3, vitamina_b6: 50, vitamina_b7: 0,
+    vitamina_b9: 30, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 0, colina: 10,
+    calcio: 7, hierro: 0.9, magnesio: 18, fosforo: 58, potasio: 44, sodio: 1, zinc: 0.5, yodo: 0, selenio: 26,
+    cobre: 100, manganeso: 300, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Pan marraqueta", calorias: 270, proteina: 9, carbohidratos: 53, azucar: 2, fibra: 2.5, almidon: 48,
+    grasa_total: 2, grasa_saturada: 0.4, grasa_mono: 0.4, grasa_poli: 0.6, grasa_trans: 0, omega3: 0.03, omega6: 0.6,
+    vitamina_a: 0, vitamina_b1: 180, vitamina_b2: 110, vitamina_b3: 2.2, vitamina_b5: 0.4, vitamina_b6: 60, vitamina_b7: 0,
+    vitamina_b9: 50, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.2, vitamina_k: 1, colina: 15,
+    calcio: 30, hierro: 2.0, magnesio: 25, fosforo: 100, potasio: 115, sodio: 500, zinc: 0.8, yodo: 0, selenio: 25,
+    cobre: 150, manganeso: 600, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Pan integral", calorias: 247, proteina: 10, carbohidratos: 41, azucar: 4, fibra: 7, almidon: 30,
+    grasa_total: 3.4, grasa_saturada: 0.6, grasa_mono: 0.6, grasa_poli: 1.4, grasa_trans: 0, omega3: 0.1, omega6: 1.2,
+    vitamina_a: 0, vitamina_b1: 230, vitamina_b2: 130, vitamina_b3: 3.6, vitamina_b5: 0.5, vitamina_b6: 110, vitamina_b7: 0,
+    vitamina_b9: 35, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.4, vitamina_k: 2, colina: 20,
+    calcio: 45, hierro: 2.5, magnesio: 60, fosforo: 180, potasio: 230, sodio: 450, zinc: 1.5, yodo: 0, selenio: 30,
+    cobre: 200, manganeso: 1800, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Avena cruda (hojuelas)", calorias: 389, proteina: 16.9, carbohidratos: 66, azucar: 1, fibra: 10.6, almidon: 55,
+    grasa_total: 6.9, grasa_saturada: 1.2, grasa_mono: 2.2, grasa_poli: 2.5, grasa_trans: 0, omega3: 0.1, omega6: 2.4,
+    vitamina_a: 0, vitamina_b1: 760, vitamina_b2: 140, vitamina_b3: 1.0, vitamina_b5: 1.3, vitamina_b6: 100, vitamina_b7: 20,
+    vitamina_b9: 56, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.4, vitamina_k: 2, colina: 40,
+    calcio: 54, hierro: 4.7, magnesio: 177, fosforo: 523, potasio: 429, sodio: 2, zinc: 4.0, yodo: 0, selenio: 28,
+    cobre: 630, manganeso: 4900, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Papa cocida (con cáscara)", calorias: 87, proteina: 1.9, carbohidratos: 20, azucar: 1, fibra: 1.8, almidon: 17,
+    grasa_total: 0.1, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0, grasa_trans: 0, omega3: 0, omega6: 0,
+    vitamina_a: 0, vitamina_b1: 80, vitamina_b2: 20, vitamina_b3: 1.3, vitamina_b5: 0.3, vitamina_b6: 200, vitamina_b7: 0,
+    vitamina_b9: 10, vitamina_b12: 0, vitamina_c: 13, vitamina_d: 0, vitamina_e: 0, vitamina_k: 2, colina: 12,
+    calcio: 8, hierro: 0.3, magnesio: 20, fosforo: 44, potasio: 379, sodio: 6, zinc: 0.3, yodo: 0, selenio: 0.4,
+    cobre: 160, manganeso: 140, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Camote cocido", calorias: 90, proteina: 2.0, carbohidratos: 21, azucar: 6.5, fibra: 3.3, almidon: 11,
+    grasa_total: 0.1, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0, grasa_trans: 0, omega3: 0, omega6: 0,
+    vitamina_a: 709, vitamina_b1: 80, vitamina_b2: 60, vitamina_b3: 0.6, vitamina_b5: 0.8, vitamina_b6: 210, vitamina_b7: 0,
+    vitamina_b9: 6, vitamina_b12: 0, vitamina_c: 13, vitamina_d: 0, vitamina_e: 0.3, vitamina_k: 2, colina: 13,
+    calcio: 30, hierro: 0.6, magnesio: 25, fosforo: 47, potasio: 337, sodio: 36, zinc: 0.3, yodo: 0, selenio: 0.3,
+    cobre: 150, manganeso: 320, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Choclo (maíz) cocido", calorias: 96, proteina: 3.4, carbohidratos: 21, azucar: 4.5, fibra: 2.4, almidon: 13,
+    grasa_total: 1.5, grasa_saturada: 0.2, grasa_mono: 0.4, grasa_poli: 0.6, grasa_trans: 0, omega3: 0.02, omega6: 0.6,
+    vitamina_a: 9, vitamina_b1: 150, vitamina_b2: 60, vitamina_b3: 1.5, vitamina_b5: 0.7, vitamina_b6: 60, vitamina_b7: 0,
+    vitamina_b9: 42, vitamina_b12: 0, vitamina_c: 7, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 0.4, colina: 23,
+    calcio: 2, hierro: 0.5, magnesio: 26, fosforo: 89, potasio: 270, sodio: 15, zinc: 0.5, yodo: 0, selenio: 0.6,
+    cobre: 60, manganeso: 160, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Quinoa cocida", calorias: 120, proteina: 4.4, carbohidratos: 21, azucar: 0.9, fibra: 2.8, almidon: 18,
+    grasa_total: 1.9, grasa_saturada: 0.2, grasa_mono: 0.5, grasa_poli: 1.1, grasa_trans: 0, omega3: 0.1, omega6: 1.0,
+    vitamina_a: 0.4, vitamina_b1: 80, vitamina_b2: 110, vitamina_b3: 0.4, vitamina_b5: 0.5, vitamina_b6: 120, vitamina_b7: 0,
+    vitamina_b9: 42, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.6, vitamina_k: 0, colina: 23,
+    calcio: 17, hierro: 1.5, magnesio: 64, fosforo: 152, potasio: 172, sodio: 7, zinc: 1.1, yodo: 0, selenio: 2.8,
+    cobre: 190, manganeso: 630, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Harina de trigo", calorias: 364, proteina: 10.3, carbohidratos: 76, azucar: 0.3, fibra: 2.7, almidon: 70,
+    grasa_total: 1.0, grasa_saturada: 0.2, grasa_mono: 0.1, grasa_poli: 0.4, grasa_trans: 0, omega3: 0.02, omega6: 0.4,
+    vitamina_a: 0, vitamina_b1: 120, vitamina_b2: 80, vitamina_b3: 1.2, vitamina_b5: 0.4, vitamina_b6: 170, vitamina_b7: 0,
+    vitamina_b9: 26, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 0.3, colina: 10,
+    calcio: 15, hierro: 1.2, magnesio: 22, fosforo: 108, potasio: 107, sodio: 2, zinc: 0.7, yodo: 0, selenio: 33,
+    cobre: 130, manganeso: 680, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  // ---------- LEGUMBRES Y FRUTOS SECOS ----------
+  { nombre: "Lentejas cocidas", calorias: 116, proteina: 9, carbohidratos: 20, azucar: 1.8, fibra: 7.9, almidon: 10,
+    grasa_total: 0.4, grasa_saturada: 0.1, grasa_mono: 0.1, grasa_poli: 0.2, grasa_trans: 0, omega3: 0.03, omega6: 0.15,
+    vitamina_a: 0, vitamina_b1: 170, vitamina_b2: 70, vitamina_b3: 1.1, vitamina_b5: 0.6, vitamina_b6: 180, vitamina_b7: 0,
+    vitamina_b9: 181, vitamina_b12: 0, vitamina_c: 1.5, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 1.7, colina: 29,
+    calcio: 19, hierro: 3.3, magnesio: 36, fosforo: 180, potasio: 369, sodio: 2, zinc: 1.3, yodo: 0, selenio: 2.8,
+    cobre: 250, manganeso: 490, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Porotos (frijoles) cocidos", calorias: 127, proteina: 8.7, carbohidratos: 23, azucar: 0.3, fibra: 6.4, almidon: 17,
+    grasa_total: 0.5, grasa_saturada: 0.1, grasa_mono: 0.1, grasa_poli: 0.2, grasa_trans: 0, omega3: 0.1, omega6: 0.1,
+    vitamina_a: 0, vitamina_b1: 160, vitamina_b2: 60, vitamina_b3: 0.6, vitamina_b5: 0.2, vitamina_b6: 120, vitamina_b7: 0,
+    vitamina_b9: 130, vitamina_b12: 0, vitamina_c: 1.2, vitamina_d: 0, vitamina_e: 0, vitamina_k: 3.3, colina: 27,
+    calcio: 35, hierro: 2.9, magnesio: 42, fosforo: 142, potasio: 355, sodio: 2, zinc: 1.0, yodo: 0, selenio: 1.2,
+    cobre: 220, manganeso: 380, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Garbanzos cocidos", calorias: 164, proteina: 8.9, carbohidratos: 27, azucar: 4.8, fibra: 7.6, almidon: 15,
+    grasa_total: 2.6, grasa_saturada: 0.3, grasa_mono: 0.6, grasa_poli: 1.2, grasa_trans: 0, omega3: 0.1, omega6: 1.0,
+    vitamina_a: 1, vitamina_b1: 120, vitamina_b2: 60, vitamina_b3: 0.5, vitamina_b5: 0.3, vitamina_b6: 140, vitamina_b7: 0,
+    vitamina_b9: 172, vitamina_b12: 0, vitamina_c: 1.3, vitamina_d: 0, vitamina_e: 0.4, vitamina_k: 4, colina: 65,
+    calcio: 49, hierro: 2.9, magnesio: 48, fosforo: 168, potasio: 291, sodio: 7, zinc: 1.5, yodo: 0, selenio: 3.9,
+    cobre: 290, manganeso: 850, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Arvejas cocidas", calorias: 84, proteina: 5.4, carbohidratos: 15, azucar: 5.7, fibra: 5.1, almidon: 6,
+    grasa_total: 0.2, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0.1, grasa_trans: 0, omega3: 0.03, omega6: 0.08,
+    vitamina_a: 38, vitamina_b1: 190, vitamina_b2: 130, vitamina_b3: 1.9, vitamina_b5: 0.1, vitamina_b6: 170, vitamina_b7: 0,
+    vitamina_b9: 65, vitamina_b12: 0, vitamina_c: 14, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 24, colina: 28,
+    calcio: 27, hierro: 1.5, magnesio: 33, fosforo: 108, potasio: 244, sodio: 3, zinc: 1.2, yodo: 0, selenio: 1.8,
+    cobre: 150, manganeso: 410, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Nueces", calorias: 654, proteina: 15.2, carbohidratos: 14, azucar: 2.6, fibra: 6.7, almidon: 0.1,
+    grasa_total: 65, grasa_saturada: 6.1, grasa_mono: 8.9, grasa_poli: 47, grasa_trans: 0, omega3: 9.1, omega6: 38,
+    vitamina_a: 1, vitamina_b1: 340, vitamina_b2: 150, vitamina_b3: 1.1, vitamina_b5: 0.6, vitamina_b6: 540, vitamina_b7: 0,
+    vitamina_b9: 98, vitamina_b12: 0, vitamina_c: 1.3, vitamina_d: 0, vitamina_e: 0.7, vitamina_k: 2.7, colina: 39,
+    calcio: 98, hierro: 2.9, magnesio: 158, fosforo: 346, potasio: 441, sodio: 2, zinc: 3.1, yodo: 0, selenio: 4.9,
+    cobre: 1600, manganeso: 3400, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Almendras", calorias: 579, proteina: 21.2, carbohidratos: 22, azucar: 4.4, fibra: 12.5, almidon: 0.7,
+    grasa_total: 50, grasa_saturada: 3.8, grasa_mono: 31, grasa_poli: 12.3, grasa_trans: 0, omega3: 0.01, omega6: 12.3,
+    vitamina_a: 0, vitamina_b1: 210, vitamina_b2: 1140, vitamina_b3: 3.6, vitamina_b5: 0.5, vitamina_b6: 140, vitamina_b7: 0,
+    vitamina_b9: 44, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 25.6, vitamina_k: 0, colina: 52,
+    calcio: 269, hierro: 3.7, magnesio: 270, fosforo: 481, potasio: 733, sodio: 1, zinc: 3.1, yodo: 0, selenio: 4.1,
+    cobre: 1000, manganeso: 2300, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Maní", calorias: 567, proteina: 25.8, carbohidratos: 16, azucar: 4.7, fibra: 8.5, almidon: 6,
+    grasa_total: 49, grasa_saturada: 7, grasa_mono: 24, grasa_poli: 16, grasa_trans: 0, omega3: 0, omega6: 15.6,
+    vitamina_a: 0, vitamina_b1: 640, vitamina_b2: 135, vitamina_b3: 12.1, vitamina_b5: 1.8, vitamina_b6: 350, vitamina_b7: 0,
+    vitamina_b9: 240, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 8.3, vitamina_k: 0, colina: 53,
+    calcio: 92, hierro: 4.6, magnesio: 168, fosforo: 376, potasio: 705, sodio: 18, zinc: 3.3, yodo: 0, selenio: 7.2,
+    cobre: 1140, manganeso: 1900, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Semillas de chía", calorias: 486, proteina: 16.5, carbohidratos: 42, azucar: 0, fibra: 34.4, almidon: 2,
+    grasa_total: 31, grasa_saturada: 3.3, grasa_mono: 2.3, grasa_poli: 23.7, grasa_trans: 0, omega3: 17.8, omega6: 5.8,
+    vitamina_a: 54, vitamina_b1: 620, vitamina_b2: 170, vitamina_b3: 8.8, vitamina_b5: 0, vitamina_b6: 0, vitamina_b7: 0,
+    vitamina_b9: 49, vitamina_b12: 0, vitamina_c: 1.6, vitamina_d: 0, vitamina_e: 0.5, vitamina_k: 0, colina: 0,
+    calcio: 631, hierro: 7.7, magnesio: 335, fosforo: 860, potasio: 407, sodio: 16, zinc: 4.6, yodo: 0, selenio: 55,
+    cobre: 920, manganeso: 2700, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Semillas de maravilla (girasol)", calorias: 584, proteina: 21, carbohidratos: 20, azucar: 2.6, fibra: 8.6, almidon: 1,
+    grasa_total: 51, grasa_saturada: 4.5, grasa_mono: 19, grasa_poli: 23.1, grasa_trans: 0, omega3: 0.07, omega6: 23,
+    vitamina_a: 0, vitamina_b1: 1480, vitamina_b2: 250, vitamina_b3: 8.3, vitamina_b5: 6.7, vitamina_b6: 810, vitamina_b7: 0,
+    vitamina_b9: 227, vitamina_b12: 0, vitamina_c: 1.4, vitamina_d: 0, vitamina_e: 35.2, vitamina_k: 0, colina: 55,
+    calcio: 78, hierro: 5.3, magnesio: 325, fosforo: 660, potasio: 645, sodio: 9, zinc: 5, yodo: 0, selenio: 53,
+    cobre: 1800, manganeso: 1950, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Tofu", calorias: 76, proteina: 8, carbohidratos: 1.9, azucar: 0.5, fibra: 0.3, almidon: 0.5,
+    grasa_total: 4.8, grasa_saturada: 0.7, grasa_mono: 1.1, grasa_poli: 2.7, grasa_trans: 0, omega3: 0.4, omega6: 2.2,
+    vitamina_a: 0, vitamina_b1: 80, vitamina_b2: 50, vitamina_b3: 0.2, vitamina_b5: 0.1, vitamina_b6: 50, vitamina_b7: 0,
+    vitamina_b9: 15, vitamina_b12: 0, vitamina_c: 0, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 2.4, colina: 28,
+    calcio: 350, hierro: 5.4, magnesio: 30, fosforo: 97, potasio: 121, sodio: 7, zinc: 0.8, yodo: 0, selenio: 8.9,
+    cobre: 190, manganeso: 600, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  // ---------- FRUTAS Y VERDURAS ----------
+  { nombre: "Plátano", calorias: 89, proteina: 1.1, carbohidratos: 23, azucar: 12, fibra: 2.6, almidon: 5.4,
+    grasa_total: 0.3, grasa_saturada: 0.1, grasa_mono: 0, grasa_poli: 0.1, grasa_trans: 0, omega3: 0, omega6: 0.05,
+    vitamina_a: 3, vitamina_b1: 30, vitamina_b2: 70, vitamina_b3: 0.7, vitamina_b5: 0.3, vitamina_b6: 400, vitamina_b7: 0,
+    vitamina_b9: 20, vitamina_b12: 0, vitamina_c: 8.7, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 0.5, colina: 10,
+    calcio: 5, hierro: 0.3, magnesio: 27, fosforo: 22, potasio: 358, sodio: 1, zinc: 0.15, yodo: 0, selenio: 1,
+    cobre: 80, manganeso: 270, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Manzana", calorias: 52, proteina: 0.3, carbohidratos: 14, azucar: 10, fibra: 2.4, almidon: 0.1,
+    grasa_total: 0.2, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0.1, grasa_trans: 0, omega3: 0, omega6: 0.04,
+    vitamina_a: 3, vitamina_b1: 20, vitamina_b2: 30, vitamina_b3: 0.1, vitamina_b5: 0.06, vitamina_b6: 40, vitamina_b7: 0,
+    vitamina_b9: 3, vitamina_b12: 0, vitamina_c: 4.6, vitamina_d: 0, vitamina_e: 0.2, vitamina_k: 2.2, colina: 3.4,
+    calcio: 6, hierro: 0.1, magnesio: 5, fosforo: 11, potasio: 107, sodio: 1, zinc: 0.04, yodo: 0, selenio: 0,
+    cobre: 27, manganeso: 35, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Palta (aguacate)", calorias: 160, proteina: 2, carbohidratos: 8.5, azucar: 0.7, fibra: 6.7, almidon: 0.1,
+    grasa_total: 14.7, grasa_saturada: 2.1, grasa_mono: 9.8, grasa_poli: 1.8, grasa_trans: 0, omega3: 0.1, omega6: 1.7,
+    vitamina_a: 7, vitamina_b1: 70, vitamina_b2: 130, vitamina_b3: 1.7, vitamina_b5: 1.4, vitamina_b6: 260, vitamina_b7: 0,
+    vitamina_b9: 81, vitamina_b12: 0, vitamina_c: 10, vitamina_d: 0, vitamina_e: 2.1, vitamina_k: 21, colina: 14,
+    calcio: 12, hierro: 0.6, magnesio: 29, fosforo: 52, potasio: 485, sodio: 7, zinc: 0.6, yodo: 0, selenio: 0.4,
+    cobre: 190, manganeso: 140, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Naranja", calorias: 47, proteina: 0.9, carbohidratos: 12, azucar: 9, fibra: 2.4, almidon: 0.1,
+    grasa_total: 0.1, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0, grasa_trans: 0, omega3: 0, omega6: 0.02,
+    vitamina_a: 11, vitamina_b1: 90, vitamina_b2: 40, vitamina_b3: 0.3, vitamina_b5: 0.3, vitamina_b6: 60, vitamina_b7: 0,
+    vitamina_b9: 30, vitamina_b12: 0, vitamina_c: 53, vitamina_d: 0, vitamina_e: 0.2, vitamina_k: 0, colina: 8.4,
+    calcio: 40, hierro: 0.1, magnesio: 10, fosforo: 14, potasio: 181, sodio: 0, zinc: 0.07, yodo: 0, selenio: 0.5,
+    cobre: 45, manganeso: 25, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Tomate", calorias: 18, proteina: 0.9, carbohidratos: 3.9, azucar: 2.6, fibra: 1.2, almidon: 0.1,
+    grasa_total: 0.2, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0.1, grasa_trans: 0, omega3: 0, omega6: 0.05,
+    vitamina_a: 42, vitamina_b1: 40, vitamina_b2: 20, vitamina_b3: 0.6, vitamina_b5: 0.1, vitamina_b6: 80, vitamina_b7: 0,
+    vitamina_b9: 15, vitamina_b12: 0, vitamina_c: 14, vitamina_d: 0, vitamina_e: 0.5, vitamina_k: 7.9, colina: 6.7,
+    calcio: 10, hierro: 0.3, magnesio: 11, fosforo: 24, potasio: 237, sodio: 5, zinc: 0.17, yodo: 0, selenio: 0,
+    cobre: 60, manganeso: 110, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Lechuga", calorias: 15, proteina: 1.4, carbohidratos: 2.9, azucar: 0.8, fibra: 1.3, almidon: 0,
+    grasa_total: 0.2, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0.1, grasa_trans: 0, omega3: 0.03, omega6: 0.04,
+    vitamina_a: 166, vitamina_b1: 50, vitamina_b2: 60, vitamina_b3: 0.3, vitamina_b5: 0.1, vitamina_b6: 70, vitamina_b7: 0,
+    vitamina_b9: 38, vitamina_b12: 0, vitamina_c: 9.2, vitamina_d: 0, vitamina_e: 0.2, vitamina_k: 126.3, colina: 13,
+    calcio: 36, hierro: 0.9, magnesio: 13, fosforo: 29, potasio: 194, sodio: 28, zinc: 0.18, yodo: 0, selenio: 0.6,
+    cobre: 29, manganeso: 175, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Zanahoria", calorias: 41, proteina: 0.9, carbohidratos: 10, azucar: 4.7, fibra: 2.8, almidon: 1.4,
+    grasa_total: 0.2, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0.1, grasa_trans: 0, omega3: 0, omega6: 0.08,
+    vitamina_a: 835, vitamina_b1: 70, vitamina_b2: 60, vitamina_b3: 1.0, vitamina_b5: 0.3, vitamina_b6: 140, vitamina_b7: 0,
+    vitamina_b9: 19, vitamina_b12: 0, vitamina_c: 5.9, vitamina_d: 0, vitamina_e: 0.7, vitamina_k: 13.2, colina: 8.8,
+    calcio: 33, hierro: 0.3, magnesio: 12, fosforo: 35, potasio: 320, sodio: 69, zinc: 0.24, yodo: 0, selenio: 0.1,
+    cobre: 45, manganeso: 143, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Cebolla", calorias: 40, proteina: 1.1, carbohidratos: 9.3, azucar: 4.2, fibra: 1.7, almidon: 0.1,
+    grasa_total: 0.1, grasa_saturada: 0, grasa_mono: 0, grasa_poli: 0, grasa_trans: 0, omega3: 0, omega6: 0.02,
+    vitamina_a: 0, vitamina_b1: 40, vitamina_b2: 20, vitamina_b3: 0.1, vitamina_b5: 0.1, vitamina_b6: 120, vitamina_b7: 0,
+    vitamina_b9: 19, vitamina_b12: 0, vitamina_c: 7.4, vitamina_d: 0, vitamina_e: 0.02, vitamina_k: 0.4, colina: 6.1,
+    calcio: 23, hierro: 0.2, magnesio: 10, fosforo: 29, potasio: 146, sodio: 4, zinc: 0.17, yodo: 0, selenio: 0.5,
+    cobre: 39, manganeso: 129, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Zapallo italiano", calorias: 17, proteina: 1.2, carbohidratos: 3.1, azucar: 2.5, fibra: 1.0, almidon: 0,
+    grasa_total: 0.3, grasa_saturada: 0.1, grasa_mono: 0, grasa_poli: 0.1, grasa_trans: 0, omega3: 0, omega6: 0.05,
+    vitamina_a: 10, vitamina_b1: 50, vitamina_b2: 90, vitamina_b3: 0.5, vitamina_b5: 0.2, vitamina_b6: 160, vitamina_b7: 0,
+    vitamina_b9: 24, vitamina_b12: 0, vitamina_c: 17.9, vitamina_d: 0, vitamina_e: 0.1, vitamina_k: 4.3, colina: 9.5,
+    calcio: 16, hierro: 0.4, magnesio: 18, fosforo: 38, potasio: 261, sodio: 8, zinc: 0.3, yodo: 0, selenio: 0.2,
+    cobre: 50, manganeso: 180, molibdeno: 0, cromo: 0, cloruro: 0 },
+
+  { nombre: "Espinaca", calorias: 23, proteina: 2.9, carbohidratos: 3.6, azucar: 0.4, fibra: 2.2, almidon: 0,
+    grasa_total: 0.4, grasa_saturada: 0.1, grasa_mono: 0, grasa_poli: 0.2, grasa_trans: 0, omega3: 0.1, omega6: 0.03,
+    vitamina_a: 469, vitamina_b1: 80, vitamina_b2: 190, vitamina_b3: 0.7, vitamina_b5: 0.1, vitamina_b6: 200, vitamina_b7: 0,
+    vitamina_b9: 194, vitamina_b12: 0, vitamina_c: 28, vitamina_d: 0, vitamina_e: 2.0, vitamina_k: 483, colina: 19,
+    calcio: 99, hierro: 2.7, magnesio: 79, fosforo: 49, potasio: 558, sodio: 79, zinc: 0.5, yodo: 0, selenio: 1,
+    cobre: 130, manganeso: 897, molibdeno: 0, cromo: 0, cloruro: 0 },
+];
+
+module.exports = alimentos;

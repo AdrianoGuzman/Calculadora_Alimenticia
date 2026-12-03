@@ -1,0 +1,42 @@
+import React, { useState } from "react";
+import RegistroDiario from "./pages/RegistroDiario.jsx";
+import Alimentos from "./pages/Alimentos.jsx";
+import Progreso from "./pages/Progreso.jsx";
+import Metas from "./pages/Metas.jsx";
+
+const TABS = [
+  { id: "registro", label: "Registro diario" },
+  { id: "alimentos", label: "Alimentos" },
+  { id: "progreso", label: "Progreso" },
+  { id: "metas", label: "Metas" },
+];
+
+export default function App() {
+  const [tab, setTab] = useState("registro");
+
+  return (
+    <div className="app">
+      <header className="app-header">
+        <h1>🥗 Nutrición: Macros &amp; Micros</h1>
+        <nav className="tabs">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              className={tab === t.id ? "tab activo" : "tab"}
+              onClick={() => setTab(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main className="app-main">
+        {tab === "registro" && <RegistroDiario />}
+        {tab === "alimentos" && <Alimentos />}
+        {tab === "progreso" && <Progreso />}
+        {tab === "metas" && <Metas />}
+      </main>
+    </div>
+  );
+}
