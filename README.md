@@ -28,10 +28,12 @@ macros-app/
 │  ├─ server.js
 │  ├─ db.js           Crea la base de datos SQLite (server/data/nutricion.db) y sus tablas
 │  ├─ nutrientes.js    Lista de todos los nutrientes y metas por defecto
-│  └─ routes/          alimentos.js, registros.js, metas.js
+│  ├─ compuestos.js    Cálculo de los nutrientes de las comidas a partir de sus ingredientes
+│  ├─ insertar_alimentos_chile.js + seed_alimentos_chile.js   Carga opcional de 40 alimentos chilenos
+│  └─ routes/          alimentos.js, compuestos.js, registros.js, metas.js
 ├─ client/          Frontend (React + Vite, http://localhost:5173)
 │  └─ src/
-│     ├─ pages/        RegistroDiario, Alimentos, Progreso, Metas
+│     ├─ pages/        RegistroDiario, Alimentos, Comidas, Progreso, Metas
 │     ├─ components/    FormularioNutrientes, BarraProgreso
 │     └─ nutrientes.js  Espejo de server/nutrientes.js para el frontend
 └─ package.json      Scripts de conveniencia para correr todo junto
@@ -85,12 +87,20 @@ puerto 4000, así que no necesitas configurar nada más.
 1. **Alimentos**: crea, edita, busca y elimina alimentos. Cada alimento guarda sus valores
    nutricionales **por cada 100 g**: proteína, carbohidratos (azúcar, fibra, almidón), grasas
    (saturadas, mono, poli, trans, omega-3/6), calorías, 14 vitaminas y 14 minerales.
-2. **Registro diario**: elige una fecha, selecciona un alimento y cuántos gramos comiste. La app
-   calcula automáticamente los nutrientes según el peso indicado y muestra el resumen del día.
-3. **Progreso**: compara los totales del día seleccionado contra tus metas, con barras de progreso
+2. **Comidas** (alimentos compuestos): arma una comida con varios alimentos y sus gramos (ej.
+   200 g de arroz + 150 g de pollo + 50 g de palta). La app suma todos sus nutrientes y la guarda
+   como un alimento más, con sus valores por 100 g y el peso total de la receta. Si editas un
+   ingrediente, las comidas que lo usan se recalculan solas, y un alimento que se usa en alguna
+   comida no se puede borrar hasta quitarlo de ella.
+3. **Registro diario**: elige una fecha, selecciona un alimento o una comida y cuántos gramos
+   comiste. Para las comidas hay un botón "Receta completa" que pone el peso total de una vez. La
+   app calcula los nutrientes según el peso indicado y muestra el resumen del día.
+4. **Progreso**: compara los totales del día seleccionado contra tus metas, con barras de progreso
    por cada nutriente (rojo &lt;50%, amarillo 50-99%, verde ≥100%).
-4. **Metas**: edita tus metas diarias de referencia para cada nutriente, o restáuralas a los
-   valores por defecto en cualquier momento.
+5. **Metas**: edita tus metas diarias de referencia para cada nutriente, o restáuralas a los
+   valores por defecto en cualquier momento. Los macronutrientes se ajustan entre sí: azúcar y
+   fibra suman a los carbohidratos, los tipos de grasa suman a las grasas totales, y proteína,
+   carbohidratos y grasas recalculan las calorías.
 
 ## Datos y respaldo
 

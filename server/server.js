@@ -4,6 +4,7 @@ const cors = require("cors");
 const alimentosRouter = require("./routes/alimentos");
 const registrosRouter = require("./routes/registros");
 const metasRouter = require("./routes/metas");
+const compuestosRouter = require("./routes/compuestos");
 const { NUTRIENTES } = require("./nutrientes");
 
 const app = express();
@@ -16,6 +17,7 @@ app.get("/api/nutrientes", (req, res) => res.json(NUTRIENTES));
 app.use("/api/alimentos", alimentosRouter);
 app.use("/api/registros", registrosRouter);
 app.use("/api/metas", metasRouter);
+app.use("/api/compuestos", compuestosRouter);
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 

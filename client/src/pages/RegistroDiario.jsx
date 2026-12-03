@@ -58,6 +58,9 @@ export default function RegistroDiario() {
   }
 
   const { registros, totales } = datosDia;
+  const simples = alimentos.filter((a) => !a.es_compuesto);
+  const comidas = alimentos.filter((a) => a.es_compuesto);
+  const comidaSeleccionada = comidas.find((a) => String(a.id) === alimentoId);
   const resumen = [
     { label: "Calorías", key: "calorias", unit: "kcal" },
     { label: "Proteína", key: "proteina", unit: "g" },
@@ -78,12 +81,23 @@ export default function RegistroDiario() {
 
       <form className="fila-controles" onSubmit={agregar}>
         <select value={alimentoId} onChange={(e) => setAlimentoId(e.target.value)}>
-          <option value="">Selecciona un alimento</option>
-          {alimentos.map((a) => (
-            <option key={a.id} value={a.id}>
-              {a.nombre}
-            </option>
-          ))}
+          <option value="">Selecciona un alimento o comida</option>
+          <optgroup label="Alimentos">
+            {simples.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.nombre}
+              </option>
+            ))}
+          </optgroup>
+          {comidas.length > 0 && (
+            <optgroup label="Comidas">
+              {comidas.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.nombre}
+                </option>
+              ))}
+            </optgroup>
+          )}
         </select>
         <input
           type="number"
@@ -93,6 +107,14 @@ export default function RegistroDiario() {
           value={gramos}
           onChange={(e) => setGramos(e.target.value)}
         />
+        {comidaSeleccionada && comidaSeleccionada.peso_total > 0 && (
+          <button
+            type="button"
+            onClick={() => setGramos(String(Math.round(comidaSeleccionada.peso_total * 10) / 10))}
+          >
+            Receta completa ({Math.round(comidaSeleccionada.peso_total)} g)
+          </button>
+        )}
         <button type="submit">Agregar</button>
       </form>
 

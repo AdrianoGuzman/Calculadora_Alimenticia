@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import RegistroDiario from "./pages/RegistroDiario.jsx";
 import Alimentos from "./pages/Alimentos.jsx";
+import Comidas from "./pages/Comidas.jsx";
 import Progreso from "./pages/Progreso.jsx";
 import Metas from "./pages/Metas.jsx";
 
 const TABS = [
   { id: "registro", label: "Registro diario" },
   { id: "alimentos", label: "Alimentos" },
+  { id: "comidas", label: "Comidas" },
   { id: "progreso", label: "Progreso" },
   { id: "metas", label: "Metas" },
 ];
@@ -34,6 +36,7 @@ export default function App() {
       <main className="app-main">
         {tab === "registro" && <RegistroDiario />}
         {tab === "alimentos" && <Alimentos />}
+        {tab === "comidas" && <Comidas />}
         {tab === "progreso" && <Progreso />}
         {tab === "metas" && <Metas />}
       </main>

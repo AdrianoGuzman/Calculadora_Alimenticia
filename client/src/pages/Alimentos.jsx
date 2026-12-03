@@ -21,7 +21,8 @@ export default function Alimentos() {
   function buscar(q = busqueda) {
     api
       .listarAlimentos(q)
-      .then(setAlimentos)
+      // Las comidas (alimentos compuestos) se manejan en su propia pestaña.
+      .then((lista) => setAlimentos(lista.filter((a) => !a.es_compuesto)))
       .catch((e) => setError(e.message));
   }
 

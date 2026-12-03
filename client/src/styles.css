@@ -41,12 +41,18 @@ body {
   padding: 8px 16px;
   border: 1px solid var(--color-borde);
   background: var(--color-tarjeta);
+  color: var(--color-texto);
   border-radius: 999px;
   cursor: pointer;
   font-size: 0.95rem;
 }
 
-.tab.activo {
+.tab:hover {
+  background: #e4ece5;
+}
+
+.tab.activo,
+.tab.activo:hover {
   background: var(--color-primario);
   color: white;
   border-color: var(--color-primario);
@@ -217,4 +223,10 @@ button.btn-eliminar:hover {
 .barra-relleno {
   height: 100%;
   transition: width 0.2s ease;
+}
+
+/* Inputs dentro de tablas (editor de ingredientes de una comida) */
+.tabla select,
+.tabla input {
+  width: 100%;
 }

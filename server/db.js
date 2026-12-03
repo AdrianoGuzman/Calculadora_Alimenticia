@@ -24,6 +24,7 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 const DB_PATH = path.join(DATA_DIR, "nutricion.db");
 const db = new DatabaseSync(DB_PATH);
 db.exec("PRAGMA journal_mode = WAL;");
+db.exec("PRAGMA foreign_keys = ON;");
 
 function crearTablas() {
   const columnasAlimentos = NUTRIENTE_KEYS.map((k) => `${k} REAL NOT NULL DEFAULT 0`).join(",\n    ");
@@ -47,7 +48,27 @@ function crearTablas() {
       id INTEGER PRIMARY KEY CHECK (id = 1),
       ${METAS_KEYS.map((k) => `${k} REAL NOT NULL DEFAULT 0`).join(",\n      ")}
     );
+
+    -- Ingredientes de las comidas (alimentos compuestos). Una comida es una fila
+    -- más de "alimentos" (es_compuesto = 1) cuyos valores por 100 g se calculan
+    -- a partir de estos ingredientes.
+    CREATE TABLE IF NOT EXISTS ingredientes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      compuesto_id INTEGER NOT NULL REFERENCES alimentos(id) ON DELETE CASCADE,
+      alimento_id INTEGER NOT NULL REFERENCES alimentos(id),
+      gramos REAL NOT NULL
+    );
   `);
+
+  // Migración: las bases de datos creadas antes de existir las comidas no
+  // tienen estas columnas; se agregan sin tocar los datos que ya hay.
+  const columnas = db.prepare("PRAGMA table_info(alimentos)").all().map((c) => c.name);
+  if (!columnas.includes("es_compuesto")) {
+    db.exec("ALTER TABLE alimentos ADD COLUMN es_compuesto INTEGER NOT NULL DEFAULT 0;");
+  }
+  if (!columnas.includes("peso_total")) {
+    db.exec("ALTER TABLE alimentos ADD COLUMN peso_total REAL;");
+  }
 
   const metaRow = db.prepare("SELECT id FROM metas WHERE id = 1").get();
   if (!metaRow) {

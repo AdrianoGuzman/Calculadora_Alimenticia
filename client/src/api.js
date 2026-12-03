@@ -49,6 +49,22 @@ export const api = {
       body: JSON.stringify(datos),
     }).then(manejarRespuesta),
   resetearMetas: () => fetch("/api/metas/reset", { method: "POST" }).then(manejarRespuesta),
+
+  // Comidas (alimentos compuestos). Para borrar una se usa eliminarAlimento.
+  listarComidas: () => fetch("/api/compuestos").then(manejarRespuesta),
+  obtenerComida: (id) => fetch(`/api/compuestos/${id}`).then(manejarRespuesta),
+  crearComida: (datos) =>
+    fetch("/api/compuestos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos),
+    }).then(manejarRespuesta),
+  actualizarComida: (id, datos) =>
+    fetch(`/api/compuestos/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos),
+    }).then(manejarRespuesta),
 };
 
 export function hoyISO() {
